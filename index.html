@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>战略武器发射控制系统 - 军事指挥中心</title>
+    <!-- PWA 相关元标签 -->
+    <meta name="description" content="军事指挥中心核武器发射控制系统">
+    <meta name="theme-color" content="#39FF14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="核武系统">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMUIyNjMxIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjMzlGRjE0Ii8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjMkMzRTUwIi8+CjxwYXRoIGQ9Ik01MCA1IEw1MCA5NSBNNSA1MCBMOTUgNTAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik0yMCAyMCBMODAgODAgTTIwIDgwIEw4MCAyMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMUIyNjMxIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjMzlGRjE0Ii8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjMwIiBmaWxsPSIjMkMzRTUwIi8+CjxwYXRoIGQ9Ik01MCA1IEw1MCA5NSBNNSA1MCBMOTUgNTAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik0yMCAyMCBMODAgODAgTTIwIDgwIEw4MCAyMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjgiLz4KPC9zdmc+Cg==">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C3E50',
+                        secondary: '#34495E',
+                        accent: '#E74C3C',
+                        success: '#2ECC71',
+                        warning: '#F39C12',
+                        info: '#3498DB',
+                        dark: '#1B2631',
+                        'dark-light': '#222E3C',
+                        'nuclear-green': '#39FF14',
+                        'nuclear-red': '#FF073A',
+                        'nuclear-blue': '#007FFF'
+                    },
+                    fontFamily: {
+                        sans: ['Roboto Mono', 'Source Code Pro', 'monospace'],
+                        mono: ['Roboto Mono', 'Source Code Pro', 'monospace']
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'countdown': 'countdown 10s linear forwards',
+                        'explosion': 'explosion 2s ease-out forwards',
+                        'shockwave': 'shockwave 1s ease-out forwards',
+                        'fade-in': 'fadeIn 0.5s ease-in forwards',
+                        'slide-in': 'slideIn 0.5s ease-out forwards',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        countdown: {
+                            '0%': { transform: 'scaleY(1)' },
+                            '100%': { transform: 'scaleY(0)' }
+                        },
+                        explosion: {
+                            '0%': { transform: 'scale(0)', opacity: 1 },
+                            '50%': { transform: 'scale(1.5)', opacity: 0.8 },
+                            '100%': { transform: 'scale(3)', opacity: 0 }
+                        },
+                        shockwave: {
+                            '0%': { transform: 'scale(1)', opacity: 1 },
+                            '100%': { transform: 'scale(3)', opacity: 0 }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 }
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #39FF14' },
+                            '100%': { boxShadow: '0 0 20px #39FF14, 0 0 30px #39FF14' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 5px rgba(57, 255, 20, 0.7);
+            }
+            .text-shadow-red {
+                text-shadow: 0 0 5px rgba(255, 7, 58, 0.7);
+            }
+            .text-shadow-blue {
+                text-shadow: 0 0 5px rgba(0, 127, 255, 0.7);
+            }
+            .border-glow {
+                box-shadow: 0 0 5px #39FF14, inset 0 0 5px #39FF14;
+            }
+            .border-glow-red {
+                box-shadow: 0 0 5px #FF073A, inset 0 0 5px #FF073A;
+            }
+            .border-glow-blue {
+                box-shadow: 0 0 5px #007FFF, inset 0 0 5px #007FFF;
+            }
+            .bg-military {
+                background: linear-gradient(to bottom, #1B2631 0%, #2C3E50 100%);
+            }
+            .bg-panel {
+                background: linear-gradient(to bottom, #222E3C 0%, #2C3E50 100%);
+            }
+            .bg-button {
+                background: linear-gradient(to bottom, #34495E 0%, #2C3E50 100%);
+            }
+            .bg-button-hover {
+                background: linear-gradient(to bottom, #3E5871 0%, #34495E 100%);
+            }
+            .bg-button-active {
+                background: linear-gradient(to bottom, #2C3E50 0%, #34495E 100%);
+            }
+            .bg-nuclear-button {
+                background: radial-gradient(circle, #FF073A 0%, #CC0029 100%);
+            }
+            .bg-nuclear-button-hover {
+                background: radial-gradient(circle, #FF3A63 0%, #FF073A 100%);
+            }
+            .grid-lines {
+                background-image: 
+                    linear-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(57, 255, 20, 0.1) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .glass-effect {
+                background: rgba(44, 62, 80, 0.7);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+            }
+            .metal-effect {
+                background: linear-gradient(145deg, #34495E, #2C3E50);
+                box-shadow: 5px 5px 10px #1B2631, -5px -5px 10px #3E5871;
+            }
+            .metal-effect-inset {
+                background: linear-gradient(145deg, #2C3E50, #34495E);
+                box-shadow: inset 5px 5px 10px #1B2631, inset -5px -5px 10px #3E5871;
+            }
+            .countdown-timer {
+                background: linear-gradient(to bottom, #FF073A 0%, #CC0029 100%);
+                transform-origin: top center;
+            }
+            .target-marker {
+                animation: pulse 1.5s infinite;
+            }
+            .nuclear-symbol {
+                filter: drop-shadow(0 0 5px #39FF14);
+            }
+            .military-border {
+                border: 1px solid rgba(57, 255, 20, 0.3);
+                position: relative;
+            }
+            .military-border::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                border: 1px solid rgba(57, 255, 20, 0.1);
+                pointer-events: none;
+            }
+            .panel-header {
+                border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+                padding-bottom: 0.5rem;
+                margin-bottom: 1rem;
+                position: relative;
+            }
+            .panel-header::after {
+                content: '';
+                position: absolute;
+                bottom: -1px;
+                left: 0;
+                width: 100%;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(57, 255, 20, 0.3), transparent);
+            }
+            .status-indicator {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                display: inline-block;
+                margin-right: 6px;
+                animation: pulse 2s infinite;
+            }
+            .status-online {
+                background-color: #39FF14;
+                box-shadow: 0 0 6px #39FF14;
+            }
+            .status-warning {
+                background-color: #F39C12;
+                box-shadow: 0 0 6px #F39C12;
+            }
+            .status-danger {
+                background-color: #FF073A;
+                box-shadow: 0 0 6px #FF073A;
+            }
+            .military-input {
+                background: rgba(27, 38, 49, 0.8);
+                border: 1px solid rgba(57, 255, 20, 0.3);
+                color: #39FF14;
+                padding: 0.5rem;
+                border-radius: 4px;
+                font-family: inherit;
+                transition: all 0.3s ease;
+            }
+            .military-input:focus {
+                outline: none;
+                border-color: #39FF14;
+                box-shadow: 0 0 8px rgba(57, 255, 20, 0.3);
+            }
+            .military-button {
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+            }
+            .military-button::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.2), transparent);
+                transition: left 0.5s ease;
+            }
+            .military-button:hover::before {
+                left: 100%;
+            }
+            .step-indicator-line {
+                position: relative;
+            }
+            .step-indicator-line::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: rgba(57, 255, 20, 0.2);
+                z-index: -1;
+            }
+        }
+    </style>
+    
+    <style>
+        body {
+            font-family: 'Roboto Mono', 'Source Code Pro', monospace;
+            background-color: #1B2631;
+            color: #39FF14;
+            overflow: hidden;
+        }
+        
+        #map {
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+        }
+        
+        #mapCanvas {
+            cursor: grab;
+        }
+        
+        #mapCanvas:active {
+            cursor: grabbing;
+        }
+        
+        .city-marker {
+            z-index: 1000;
+        }
+        
+        .city-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #39FF14;
+            border: 2px solid #000;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #39FF14;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 7, 58, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 10px rgba(255, 7, 58, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(255, 7, 58, 0);
+            }
+        }
+        
+        @keyframes explosion {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+                filter: brightness(3);
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+                filter: brightness(5);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0.8;
+                filter: brightness(3);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(10);
+                opacity: 0;
+                filter: brightness(1);
+            }
+        }
+        
+        @keyframes shockwave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.1);
+                opacity: 1;
+                border-width: 10px;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0.8;
+                border-width: 5px;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0.5;
+                border-width: 2px;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(15);
+                opacity: 0;
+                border-width: 1px;
+            }
+        }
+        
+        @keyframes fullscreenFlash {
+            0% {
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            30% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        @keyframes groundShake {
+            0% { transform: translateX(0); }
+            10% { transform: translateX(-5px); }
+            20% { transform: translateX(5px); }
+            30% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            50% { transform: translateX(-3px); }
+            60% { transform: translateX(3px); }
+            70% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+            90% { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes fireball {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            20% {
+                transform: translate(-50%, -50%) scale(1) rotate(45deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-50%, -60%) scale(1.5) rotate(90deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -100%) scale(0.5) rotate(180deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes debris {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--debris-x), var(--debris-y)) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        .target-pulse {
+            animation: targetPulse 1.5s infinite;
+        }
+        
+        @keyframes targetPulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+            70% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        .explosion {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,0,0.8) 0%, rgba(255,100,0,0.6) 50%, rgba(255,0,0,0.4) 100%);
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        .shockwave {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transform: translate(-50%, -50%);
+            z-index: 999;
+            pointer-events: none;
+        }
+        
+        .mushroom-cloud {
+            position: absolute;
+            width: 100px;
+            height: 150px;
+            background-image: url('https://p11-doubao-search-sign.byteimg.com/labis/image/3b2f3f578c0d7aa0067c1647f1623089~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791084292&x-signature=mOm%2B%2FlzkdlusyZpJos6%2BreWecLA%3D');
+            background-size: contain;
+            background-repeat: no-repeat;
+            transform: translate(-50%, -50%);
+            z-index: 1001;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .damage-radius {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 7, 58, 0.7);
+            transform: translate(-50%, -50%);
+            z-index: 998;
+            pointer-events: none;
+        }
+        
+        .password-input {
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 4px;
+        }
+        
+        .button-3d {
+            position: relative;
+            transition: all 0.2s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .button-3d:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.1) 100%);
+            transform: translateZ(0.1px);
+            border-radius: inherit;
+        }
+        
+        .button-3d:active {
+            transform: translateY(2px);
+        }
+        
+        .button-3d:active:before {
+            transform: translateZ(-0.1px);
+        }
+        
+        .nuclear-button {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FF073A 0%, #CC0029 100%);
+            border: 4px solid #000;
+            box-shadow: 0 0 20px rgba(255, 7, 58, 0.7), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .nuclear-button:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, rgba(0,0,0,0.1) 100%);
+            transform: translateZ(0.1px);
+            border-radius: 50%;
+        }
+        
+        .nuclear-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 7, 58, 0.9), inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nuclear-button:active {
+            transform: scale(0.95) translateY(2px);
+        }
+        
+        .nuclear-button:active:before {
+            transform: translateZ(-0.1px);
+        }
+        
+        .nuclear-symbol {
+            width: 60px;
+            height: 60px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23FF073A" stroke="%23000" stroke-width="3"/><path d="M50 5 L50 95 M5 50 L95 50 M20 20 L80 80 M20 80 L80 20" stroke="%23000" stroke-width="8"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 0 5px #39FF14);
+        }
+        
+        .progress-bar {
+            position: relative;
+            height: 20px;
+            background-color: #1B2631;
+            border: 1px solid #39FF14;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(to right, #39FF14 0%, #00CC00 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .screen-flicker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .flicker {
+            animation: flicker 0.1s ease-in-out;
+        }
+        
+        .fullscreen-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,0,0.8) 0%, rgba(255,100,0,0.6) 30%, rgba(255,0,0,0.4) 60%, transparent 100%);
+            pointer-events: none;
+            z-index: 10000;
+            animation: fullscreenFlash 3s ease-out forwards;
+        }
+        
+        .fireball {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,0,1) 0%, rgba(255,100,0,0.8) 50%, rgba(255,0,0,0.6) 100%);
+            border-radius: 50%;
+            filter: blur(10px);
+            transform: translate(-50%, -50%);
+            z-index: 10002;
+            pointer-events: none;
+        }
+        
+        .debris {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            pointer-events: none;
+        }
+        
+        .shaking {
+            animation: groundShake 0.5s ease-in-out;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-dark text-nuclear-green">
+    <!-- 屏幕闪烁效果 -->
+    <div id="screenFlicker" class="screen-flicker"></div>
+    
+    <!-- 主容器 -->
+    <div class="flex flex-col h-screen">
+        <!-- 顶部状态栏 -->
+        <div class="bg-dark-light border-b border-nuclear-green py-1 px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="status-indicator status-online mr-2"></div>
+                <span class="text-xs font-bold">战略武器发射控制系统</span>
+                <span class="mx-2 text-gray-400">|</span>
+                <span class="text-xs text-gray-400">军事指挥中心</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-xs">
+                    <span class="text-gray-400">系统时间:</span>
+                    <span id="systemTime" class="ml-1">--:--:--</span>
+                </div>
+                <div class="text-xs">
+                    <span class="text-gray-400">日期:</span>
+                    <span id="systemDate" class="ml-1">----/--/--</span>
+                </div>
+                <div class="text-xs">
+                    <span class="status-indicator status-online"></span>
+                    <span>在线</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="flex-1 flex overflow-hidden">
+            <!-- 左侧控制面板 -->
+            <div class="w-80 bg-dark-light border-r border-nuclear-green flex flex-col">
+                <!-- 步骤指示器 -->
+                <div class="p-4 border-b border-nuclear-green">
+                    <div class="step-indicator-line flex justify-between items-center relative">
+                        <div id="step1Indicator" class="step-indicator bg-nuclear-green text-dark w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10">1</div>
+                        <div id="step2Indicator" class="step-indicator bg-dark border border-nuclear-green text-nuclear-green w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10">2</div>
+                        <div id="step3Indicator" class="step-indicator bg-dark border border-nuclear-green text-nuclear-green w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10">3</div>
+                        <div id="step4Indicator" class="step-indicator bg-dark border border-nuclear-green text-nuclear-green w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10">4</div>
+                    </div>
+                    <div class="flex justify-between text-xs mt-2">
+                        <span>目标选择</span>
+                        <span>授权验证</span>
+                        <span>发射准备</span>
+                        <span>发射</span>
+                    </div>
+                </div>
+                
+                <!-- 步骤内容 -->
+                <div class="flex-1 p-4 overflow-y-auto">
+                    <!-- 步骤1: 目标选择 -->
+                    <div id="step1Content">
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green">
+                            <h3 class="text-nuclear-green font-bold mb-2 flex items-center">
+                                <i class="fa fa-crosshairs mr-2"></i>
+                                目标选择
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-3">在地图上选择目标或使用预设目标。</p>
+                            
+                            <div class="mb-3">
+                                <label class="text-xs text-gray-400 block mb-1">预设目标:</label>
+                                <select id="targetSelect" class="w-full bg-dark border border-gray-700 text-nuclear-green text-xs p-2 rounded focus:outline-none focus:border-nuclear-green">
+                                    <option value="">-- 选择预设目标 --</option>
+                                    <option value="newyork">纽约, 美国</option>
+                                    <option value="london">伦敦, 英国</option>
+                                    <option value="tokyo">东京, 日本</option>
+                                    <option value="beijing">北京, 中国</option>
+                                    <option value="moscow">莫斯科, 俄罗斯</option>
+                                    <option value="paris">巴黎, 法国</option>
+                                </select>
+                            </div>
+                            
+                            <div id="targetInfo" class="hidden">
+                                <div class="text-xs">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-gray-400">目标名称:</span>
+                                        <span id="targetName" class="text-nuclear-green">未选择</span>
+                                    </div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-gray-400">坐标:</span>
+                                        <span id="targetCoordinates" class="text-nuclear-green">-- / --</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">地址:</span>
+                                        <span id="targetAddress" class="text-nuclear-green">未知</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green mt-4">
+                            <h3 class="text-nuclear-green font-bold mb-2 flex items-center">
+                                <i class="fa fa-bomb mr-2"></i>
+                                武器选择
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-3">选择要使用的核武器类型。</p>
+                            
+                            <div class="space-y-2">
+                                <div class="weapon-option bg-dark p-2 rounded border border-nuclear-green cursor-pointer" data-weapon="weapon1">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-nuclear-red rounded-full flex items-center justify-center mr-2">
+                                            <span class="text-xs font-bold">A</span>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold">原子弹</div>
+                                            <div class="text-xs text-gray-400">20kt - 裂变武器</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="weapon-option bg-dark p-2 rounded border border-gray-700 cursor-pointer" data-weapon="weapon2">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-nuclear-red rounded-full flex items-center justify-center mr-2">
+                                            <span class="text-xs font-bold">H</span>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold">氢弹</div>
+                                            <div class="text-xs text-gray-400">100kt - 聚变武器</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="weapon-option bg-dark p-2 rounded border border-gray-700 cursor-pointer" data-weapon="weapon3">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-nuclear-red rounded-full flex items-center justify-center mr-2">
+                                            <span class="text-xs font-bold">N</span>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-bold">中子弹</div>
+                                            <div class="text-xs text-gray-400">50kt - 增强辐射武器</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="nextToStep2" class="w-full button-3d bg-button text-nuclear-green py-2 rounded font-bold text-sm mt-4 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            下一步: 授权验证
+                        </button>
+                    </div>
+                    
+                    <!-- 步骤2: 授权验证 -->
+                    <div id="step2Content" class="hidden">
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green">
+                            <h3 class="text-nuclear-green font-bold mb-2 flex items-center">
+                                <i class="fa fa-lock mr-2"></i>
+                                授权验证
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-3">输入授权密码进行验证。</p>
+                            
+                            <div class="mb-3">
+                                <label class="text-xs text-gray-400 block mb-1">授权密码:</label>
+                                <input type="password" id="authPassword" class="password-input w-full bg-dark border border-gray-700 text-nuclear-green text-xs p-2 rounded focus:outline-none focus:border-nuclear-green" placeholder="********">
+                                <p class="text-xs text-gray-500 mt-1">提示: 密码为 "123456"</p>
+                            </div>
+                            
+                            <div id="authStatus" class="hidden mb-3 p-2 rounded text-xs">
+                                <!-- 授权状态将在这里显示 -->
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button id="verifyAuth" class="flex-1 button-3d bg-button text-nuclear-green py-2 rounded font-bold text-sm">
+                                    验证
+                                </button>
+                                <button id="backToStep1" class="flex-1 button-3d bg-button text-gray-400 py-2 rounded font-bold text-sm">
+                                    返回
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤3: 发射准备 -->
+                    <div id="step3Content" class="hidden">
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green">
+                            <h3 class="text-nuclear-green font-bold mb-2">发射准备</h3>
+                            <p class="text-xs text-gray-400 mb-3">系统正在进行发射前检查，请确认所有参数。</p>
+                            
+                            <div class="space-y-2 mb-3">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">武器系统:</span>
+                                    <span id="confirmWeapon" class="text-nuclear-green">原子弹 (20kt)</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">目标:</span>
+                                    <span id="confirmTarget" class="text-nuclear-green">未选择</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-gray-400">授权状态:</span>
+                                    <span id="confirmAuth" class="text-nuclear-green">已验证</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-gray-400">系统检查:</span>
+                                    <span id="systemCheckStatus" class="text-warning">进行中...</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div id="systemCheckProgress" class="progress-bar-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <button id="startCountdown" class="flex-1 button-3d bg-button text-nuclear-green py-2 rounded font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    开始倒计时
+                                </button>
+                                <button id="backToStep2" class="flex-1 button-3d bg-button text-gray-400 py-2 rounded font-bold text-sm">
+                                    返回
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 步骤4: 发射 -->
+                    <div id="step4Content" class="hidden">
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green">
+                            <h3 class="text-nuclear-green font-bold mb-2 flex items-center">
+                                <i class="fa fa-rocket mr-2"></i>
+                                发射倒计时
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-3">系统正在倒计时，准备发射。</p>
+                            
+                            <div class="flex justify-center mb-4">
+                                <div class="relative w-24 h-24">
+                                    <svg class="w-full h-full" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="#34495E" stroke-width="8"/>
+                                        <circle id="countdownCircle" cx="50" cy="50" r="45" fill="none" stroke="#FF073A" stroke-width="8" stroke-dasharray="282.74" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+                                    </svg>
+                                    <div id="countdownDisplay" class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-nuclear-red">10</div>
+                                </div>
+                            </div>
+                            
+                            <div id="countdownStatus" class="text-center text-sm mb-4">准备发射...</div>
+                            
+                            <div class="bg-dark p-2 rounded border border-gray-700 mb-3">
+                                <div class="text-xs">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-gray-400">目标:</span>
+                                        <span id="finalTarget" class="text-nuclear-green">未选择</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">武器:</span>
+                                        <span id="finalWeapon" class="text-nuclear-green">原子弹 (20kt)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="abortLaunch" class="w-full button-3d bg-button text-nuclear-red py-2 rounded font-bold text-sm">
+                                中止发射
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 发射结果 -->
+                    <div id="launchResultContent" class="hidden">
+                        <div class="bg-dark-light p-3 rounded border border-nuclear-green">
+                            <h3 class="text-nuclear-green font-bold mb-2 flex items-center">
+                                <i class="fa fa-check-circle mr-2"></i>
+                                发射完成
+                            </h3>
+                            
+                            <div class="text-center py-4">
+                                <div class="nuclear-symbol mx-auto mb-3"></div>
+                                <div class="text-lg font-bold mb-2">任务完成</div>
+                                <div class="text-xs text-gray-400 mb-4">核武器已成功发射至目标区域</div>
+                            </div>
+                            
+                            <div class="bg-dark p-2 rounded border border-gray-700 mb-3">
+                                <div class="text-xs">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-gray-400">目标:</span>
+                                        <span id="resultTarget" class="text-nuclear-green">未选择</span>
+                                    </div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-gray-400">武器:</span>
+                                        <span id="resultWeapon" class="text-nuclear-green">原子弹 (20kt)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-400">发射时间:</span>
+                                        <span id="launchTime" class="text-nuclear-green">--:--:--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="newMission" class="w-full button-3d bg-button text-nuclear-green py-2 rounded font-bold text-sm">
+                                新任务
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧地图区域 -->
+            <div class="flex-1 flex flex-col bg-dark">
+                <!-- 地图工具栏 -->
+                <div class="bg-dark-light border-b border-nuclear-green py-2 px-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <h2 class="text-sm font-bold">战略地图系统</h2>
+                        <span class="mx-2 text-gray-400">|</span>
+                        <span class="text-xs text-gray-400">离线模式</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="text-xs bg-button hover:bg-secondary px-2 py-1 rounded border border-nuclear-green">
+                            <i class="fa fa-download mr-1"></i> 导出数据
+                        </button>
+                        <button class="text-xs bg-button hover:bg-secondary px-2 py-1 rounded border border-nuclear-green">
+                            <i class="fa fa-cog mr-1"></i> 设置
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 地图容器 -->
+                <div class="flex-1 relative">
+                    <div id="map" class="w-full h-full bg-dark rounded relative overflow-hidden">
+                        <!-- 离线地图Canvas -->
+                        <canvas id="mapCanvas" class="w-full h-full absolute top-0 left-0 z-10"></canvas>
+                        
+                        <!-- 地图标记层 -->
+                        <div id="mapMarkers" class="absolute inset-0 z-20 pointer-events-none"></div>
+                        
+                        <!-- 爆炸效果容器 -->
+                        <div id="explosionContainer" class="absolute inset-0 z-30 pointer-events-none"></div>
+                        
+                        <!-- 地图控制按钮 -->
+                        <div class="absolute top-4 right-4 z-40 space-y-2">
+                            <button onclick="zoomIn()" class="w-8 h-8 bg-button text-nuclear-green flex items-center justify-center rounded border border-nuclear-green hover:bg-secondary transition-colors">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                            <button onclick="zoomOut()" class="w-8 h-8 bg-button text-nuclear-green flex items-center justify-center rounded border border-nuclear-green hover:bg-secondary transition-colors">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                            <button onclick="resetMap()" class="w-8 h-8 bg-button text-nuclear-green flex items-center justify-center rounded border border-nuclear-green hover:bg-secondary transition-colors">
+                                <i class="fa fa-home"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- 地图状态显示 -->
+                        <div class="absolute bottom-4 left-4 z-40 bg-dark bg-opacity-80 p-2 rounded border border-nuclear-green text-xs">
+                            <div class="flex items-center">
+                                <span class="status-indicator status-online mr-2"></span>
+                                <span>离线地图系统已启动</span>
+                            </div>
+                            <div class="text-gray-400 mt-1">军事指挥中心 - 安全模式</div>
+                        </div>
+                        
+                        <!-- 雷达扫描效果 -->
+                        <div id="radarSweep" class="hidden absolute w-32 h-32 border-2 border-nuclear-green rounded-full animate-ping" style="z-index: 50;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部状态栏 -->
+        <div class="bg-dark-light border-t border-nuclear-green py-1 px-4 flex justify-between items-center">
+            <div class="text-xs text-gray-400">
+                <span>系统版本: v2.0.0</span>
+                <span class="mx-2">|</span>
+                <span>安全等级: 最高机密</span>
+            </div>
+            <div class="text-xs text-gray-400">
+                <span>© 2024 军事指挥中心</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // 全局变量 - 离线地图版本
+        let canvas, ctx;
+        let selectedTarget = null;
+        let selectedWeapon = { id: 'weapon1', name: '原子弹', power: 20, type: '裂变武器' };
+        let currentStep = 1;
+        let targetMarker = null;
+        let cityMarkers = [];
+        let explosionAnimation = null;
+        let infoBox = null;
+        let countdownInterval = null;
+        let countdownSeconds = 10;
+        let isSystemCheckComplete = false;
+        let isAuthenticated = false;
+        
+        // 城市数据 - 屏幕坐标
+        const cityData = [
+            { name: '纽约', coordinates: { x: 200, y: 150 }, country: '美国' },
+            { name: '伦敦', coordinates: { x: 450, y: 140 }, country: '英国' },
+            { name: '东京', coordinates: { x: 650, y: 180 }, country: '日本' },
+            { name: '北京', coordinates: { x: 600, y: 160 }, country: '中国' },
+            { name: '莫斯科', coordinates: { x: 500, y: 130 }, country: '俄罗斯' },
+            { name: '巴黎', coordinates: { x: 440, y: 145 }, country: '法国' },
+            { name: '柏林', coordinates: { x: 460, y: 140 }, country: '德国' },
+            { name: '罗马', coordinates: { x: 430, y: 160 }, country: '意大利' },
+            { name: '悉尼', coordinates: { x: 680, y: 300 }, country: '澳大利亚' },
+            { name: '开罗', coordinates: { x: 480, y: 200 }, country: '埃及' },
+            { name: '里约热内卢', coordinates: { x: 250, y: 250 }, country: '巴西' },
+            { name: '迪拜', coordinates: { x: 520, y: 180 }, country: '阿联酋' }
+        ];
+        
+        // 预设目标城市数据
+        const targetCities = {
+            'newyork': { name: '纽约', coordinates: { x: 200, y: 150 } },
+            'london': { name: '伦敦', coordinates: { x: 450, y: 140 } },
+            'tokyo': { name: '东京', coordinates: { x: 650, y: 180 } },
+            'beijing': { name: '北京', coordinates: { x: 600, y: 160 } },
+            'moscow': { name: '莫斯科', coordinates: { x: 500, y: 130 } },
+            'paris': { name: '巴黎', coordinates: { x: 440, y: 145 } }
+        };
+        
+        // 武器数据
+        const weaponsData = {
+            'weapon1': { id: 'weapon1', name: '原子弹', power: 20, type: '裂变武器', description: '20kt - 裂变武器' },
+            'weapon2': { id: 'weapon2', name: '氢弹', power: 100, type: '聚变武器', description: '100kt - 聚变武器' },
+            'weapon3': { id: 'weapon3', name: '中子弹', power: 50, type: '增强辐射武器', description: '50kt - 增强辐射武器' }
+        };
+        
+        // 初始化离线地图
+        function initMap() {
+            try {
+                canvas = document.getElementById('mapCanvas');
+                ctx = canvas.getContext('2d');
+                
+                // 设置Canvas尺寸
+                resizeCanvas();
+                
+                // 绘制初始地图
+                drawMap();
+                
+                // 添加城市标记
+                addCityMarkers();
+                
+                // 添加事件监听器
+                addMapEventListeners();
+                
+                console.log('离线地图系统初始化成功');
+                
+            } catch (error) {
+                console.error('地图初始化失败:', error);
+            }
+        }
+        
+        // 调整Canvas尺寸
+        function resizeCanvas() {
+            const container = document.getElementById('map');
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        
+        // 绘制离线地图
+        function drawMap() {
+            if (!ctx) return;
+            
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            // 清空画布
+            ctx.clearRect(0, 0, width, height);
+            
+            // 绘制背景
+            ctx.fillStyle = '#1B2631';
+            ctx.fillRect(0, 0, width, height);
+            
+            // 绘制网格线
+            drawGrid();
+            
+            // 绘制大陆轮廓（简化版）
+            drawContinents();
+            
+            // 绘制海洋
+            drawOceans();
+            
+            // 绘制国家边界（简化版）
+            drawCountries();
+        }
+        
+        // 绘制网格
+        function drawGrid() {
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            ctx.strokeStyle = 'rgba(57, 255, 20, 0.1)';
+            ctx.lineWidth = 1;
+            
+            // 垂直线
+            for (let x = 0; x <= width; x += 50) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            
+            // 水平线
+            for (let y = 0; y <= height; y += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+        }
+        
+        // 绘制大陆轮廓
+        function drawContinents() {
+            ctx.fillStyle = '#2C3E50';
+            ctx.strokeStyle = '#34495E';
+            ctx.lineWidth = 2;
+            
+            // 北美洲
+            ctx.beginPath();
+            ctx.moveTo(100, 100);
+            ctx.lineTo(250, 120);
+            ctx.lineTo(280, 200);
+            ctx.lineTo(200, 220);
+            ctx.lineTo(150, 180);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 南美洲
+            ctx.beginPath();
+            ctx.moveTo(220, 230);
+            ctx.lineTo(280, 240);
+            ctx.lineTo(260, 320);
+            ctx.lineTo(200, 300);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 欧洲
+            ctx.beginPath();
+            ctx.moveTo(420, 120);
+            ctx.lineTo(480, 125);
+            ctx.lineTo(470, 160);
+            ctx.lineTo(430, 155);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 非洲
+            ctx.beginPath();
+            ctx.moveTo(430, 170);
+            ctx.lineTo(500, 180);
+            ctx.lineTo(480, 280);
+            ctx.lineTo(400, 260);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 亚洲
+            ctx.beginPath();
+            ctx.moveTo(500, 120);
+            ctx.lineTo(650, 140);
+            ctx.lineTo(680, 220);
+            ctx.lineTo(580, 240);
+            ctx.lineTo(520, 180);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 澳大利亚
+            ctx.beginPath();
+            ctx.moveTo(630, 280);
+            ctx.lineTo(680, 270);
+            ctx.lineTo(700, 320);
+            ctx.lineTo(650, 330);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        }
+        
+        // 绘制海洋
+        function drawOceans() {
+            ctx.fillStyle = '#007FFF';
+            ctx.globalAlpha = 0.3;
+            
+            // 大西洋
+            ctx.beginPath();
+            ctx.moveTo(300, 150);
+            ctx.lineTo(400, 150);
+            ctx.lineTo(380, 220);
+            ctx.lineTo(320, 210);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 太平洋
+            ctx.beginPath();
+            ctx.moveTo(680, 150);
+            ctx.lineTo(750, 160);
+            ctx.lineTo(730, 240);
+            ctx.lineTo(650, 230);
+            ctx.closePath();
+            ctx.fill();
+            
+            // 印度洋
+            ctx.beginPath();
+            ctx.moveTo(580, 220);
+            ctx.lineTo(650, 230);
+            ctx.lineTo(630, 280);
+            ctx.lineTo(550, 270);
+            ctx.closePath();
+            ctx.fill();
+            
+            ctx.globalAlpha = 1;
+        }
+        
+        // 绘制国家边界
+        function drawCountries() {
+            ctx.strokeStyle = '#39FF14';
+            ctx.lineWidth = 1;
+            ctx.globalAlpha = 0.5;
+            
+            // 美国
+            ctx.beginPath();
+            ctx.moveTo(150, 120);
+            ctx.lineTo(220, 130);
+            ctx.lineTo(210, 180);
+            ctx.lineTo(160, 170);
+            ctx.closePath();
+            ctx.stroke();
+            
+            // 中国
+            ctx.beginPath();
+            ctx.moveTo(550, 140);
+            ctx.lineTo(620, 150);
+            ctx.lineTo(610, 200);
+            ctx.lineTo(560, 190);
+            ctx.closePath();
+            ctx.stroke();
+            
+            // 俄罗斯
+            ctx.beginPath();
+            ctx.moveTo(500, 100);
+            ctx.lineTo(600, 110);
+            ctx.lineTo(580, 160);
+            ctx.lineTo(520, 150);
+            ctx.closePath();
+            ctx.stroke();
+            
+            ctx.globalAlpha = 1;
+        }
+        
+        // 添加城市标记
+        function addCityMarkers() {
+            const markersContainer = document.getElementById('mapMarkers');
+            markersContainer.innerHTML = '';
+            
+            cityMarkers = [];
+            
+            cityData.forEach(city => {
+                const marker = document.createElement('div');
+                marker.className = 'city-marker';
+                marker.style.position = 'absolute';
+                marker.style.left = (city.coordinates.x - 3) + 'px';
+                marker.style.top = (city.coordinates.y - 3) + 'px';
+                marker.style.width = '6px';
+                marker.style.height = '6px';
+                marker.style.backgroundColor = '#39FF14';
+                marker.style.border = '2px solid #000';
+                marker.style.borderRadius = '50%';
+                marker.style.boxShadow = '0 0 10px #39FF14';
+                marker.style.animation = 'pulse 2s infinite';
+                marker.style.cursor = 'pointer';
+                marker.style.zIndex = '100';
+                marker.style.pointerEvents = 'auto';
+                
+                // 添加点击事件
+                marker.addEventListener('click', () => {
+                    selectTarget(city.coordinates, city.name);
+                });
+                
+                // 添加悬停事件
+                marker.addEventListener('mouseenter', () => {
+                    showInfoBox(city.coordinates, `${city.name}, ${city.country}`);
+                });
+                
+                marker.addEventListener('mouseleave', () => {
+                    hideInfoBox();
+                });
+                
+                markersContainer.appendChild(marker);
+                cityMarkers.push(marker);
+            });
+        }
+        
+        // 显示信息框
+        function showInfoBox(position, content) {
+            hideInfoBox();
+            
+            infoBox = document.createElement('div');
+            infoBox.className = 'info-box';
+            infoBox.style.position = 'absolute';
+            infoBox.style.left = (position.x + 10) + 'px';
+            infoBox.style.top = (position.y - 30) + 'px';
+            infoBox.style.backgroundColor = 'rgba(44, 62, 80, 0.9)';
+            infoBox.style.border = '1px solid #39FF14';
+            infoBox.style.borderRadius = '4px';
+            infoBox.style.color = '#39FF14';
+            infoBox.style.fontSize = '10px';
+            infoBox.style.padding = '4px 8px';
+            infoBox.style.boxShadow = '0 0 10px rgba(57, 255, 20, 0.3)';
+            infoBox.style.zIndex = '1001';
+            infoBox.style.pointerEvents = 'none';
+            infoBox.textContent = content;
+            
+            document.getElementById('mapMarkers').appendChild(infoBox);
+        }
+        
+        // 隐藏信息框
+        function hideInfoBox() {
+            if (infoBox && infoBox.parentNode) {
+                infoBox.parentNode.removeChild(infoBox);
+                infoBox = null;
+            }
+        }
+        
+        // 选择目标
+        function selectTarget(position, targetName = null) {
+            // 清除之前的目标
+            clearTargetSelection();
+            
+            // 创建目标标记
+            const marker = document.createElement('div');
+            marker.className = 'target-marker';
+            marker.style.position = 'absolute';
+            marker.style.left = (position.x - 6) + 'px';
+            marker.style.top = (position.y - 6) + 'px';
+            marker.style.width = '12px';
+            marker.style.height = '12px';
+            marker.style.backgroundColor = 'rgba(255, 7, 58, 0.5)';
+            marker.style.border = '2px solid #FF073A';
+            marker.style.borderRadius = '50%';
+            marker.style.zIndex = '1000';
+            marker.style.pointerEvents = 'none';
+            
+            // 创建脉冲效果
+            const pulse = document.createElement('div');
+            pulse.className = 'target-pulse';
+            pulse.style.position = 'absolute';
+            pulse.style.left = (position.x - 15) + 'px';
+            pulse.style.top = (position.y - 15) + 'px';
+            pulse.style.width = '30px';
+            pulse.style.height = '30px';
+            pulse.style.border = '2px solid #FF073A';
+            pulse.style.borderRadius = '50%';
+            pulse.style.animation = 'targetPulse 1.5s infinite';
+            pulse.style.zIndex = '999';
+            pulse.style.pointerEvents = 'none';
+            
+            // 添加到标记层
+            const markersContainer = document.getElementById('mapMarkers');
+            markersContainer.appendChild(marker);
+            markersContainer.appendChild(pulse);
+            
+            // 获取地址信息
+            let address = `${position.x.toFixed(0)}, ${position.y.toFixed(0)}`;
+            if (targetName) {
+                address = targetName;
+            }
+            
+            // 更新选中目标信息
+            selectedTarget = {
+                position: position,
+                name: targetName || '自定义目标',
+                address: address,
+                marker: marker,
+                pulse: pulse
+            };
+            
+            // 更新目标信息显示
+            updateTargetInfo();
+            
+            // 启用下一步按钮
+            document.getElementById('nextToStep2').disabled = false;
+        }
+        
+        // 清除目标选择
+        function clearTargetSelection() {
+            if (selectedTarget) {
+                if (selectedTarget.marker && selectedTarget.marker.parentNode) {
+                    selectedTarget.marker.parentNode.removeChild(selectedTarget.marker);
+                }
+                if (selectedTarget.pulse && selectedTarget.pulse.parentNode) {
+                    selectedTarget.pulse.parentNode.removeChild(selectedTarget.pulse);
+                }
+                selectedTarget = null;
+            }
+        }
+        
+        // 更新目标信息
+        function updateTargetInfo() {
+            if (selectedTarget) {
+                const targetInfo = document.getElementById('targetInfo');
+                const targetName = document.getElementById('targetName');
+                const targetCoordinates = document.getElementById('targetCoordinates');
+                const targetAddress = document.getElementById('targetAddress');
+                
+                targetInfo.classList.remove('hidden');
+                targetName.textContent = selectedTarget.name;
+                targetCoordinates.textContent = `${selectedTarget.position.x.toFixed(0)}, ${selectedTarget.position.y.toFixed(0)}`;
+                targetAddress.textContent = selectedTarget.address;
+            }
+        }
+        
+        // 模拟爆炸效果 - 增强版满屏特效
+        function simulateExplosion() {
+            if (!selectedTarget) return;
+            
+            const position = selectedTarget.position;
+            const markersContainer = document.getElementById('mapMarkers');
+            const container = document.getElementById('map');
+            const containerRect = container.getBoundingClientRect();
+            
+            // 计算屏幕坐标
+            const screenX = position.x + containerRect.left;
+            const screenY = position.y + containerRect.top;
+            
+            // 创建全屏闪光效果
+            const fullscreenFlash = document.createElement('div');
+            fullscreenFlash.className = 'fullscreen-flash';
+            document.body.appendChild(fullscreenFlash);
+            
+            // 创建主爆炸效果
+            const explosion = document.createElement('div');
+            explosion.className = 'explosion-effect';
+            explosion.style.position = 'absolute';
+            explosion.style.left = position.x + 'px';
+            explosion.style.top = position.y + 'px';
+            explosion.style.width = '200px';
+            explosion.style.height = '200px';
+            explosion.style.borderRadius = '50%';
+            explosion.style.background = 'radial-gradient(circle, rgba(255,255,0,0.9) 0%, rgba(255,100,0,0.8) 50%, rgba(255,0,0,0.6) 100%)';
+            explosion.style.transform = 'translate(-50%, -50%)';
+            explosion.style.animation = 'explosion 3s ease-out forwards';
+            explosion.style.zIndex = '1001';
+            explosion.style.pointerEvents = 'none';
+            explosion.style.filter = 'brightness(3) blur(5px)';
+            
+            // 创建冲击波
+            const shockwave = document.createElement('div');
+            shockwave.className = 'shockwave-effect';
+            shockwave.style.position = 'absolute';
+            shockwave.style.left = position.x + 'px';
+            shockwave.style.top = position.y + 'px';
+            shockwave.style.width = '300px';
+            shockwave.style.height = '300px';
+            shockwave.style.borderRadius = '50%';
+            shockwave.style.border = '5px solid rgba(255, 255, 255, 0.9)';
+            shockwave.style.transform = 'translate(-50%, -50%)';
+            shockwave.style.animation = 'shockwave 2s ease-out forwards';
+            shockwave.style.zIndex = '1000';
+            shockwave.style.pointerEvents = 'none';
+            
+            // 创建火球
+            const fireball = document.createElement('div');
+            fireball.className = 'fireball';
+            fireball.style.position = 'absolute';
+            fireball.style.left = position.x + 'px';
+            fireball.style.top = position.y + 'px';
+            fireball.style.animation = 'fireball 2s ease-out forwards';
+            fireball.style.zIndex = '10002';
+            
+            // 添加到容器
+            markersContainer.appendChild(explosion);
+            markersContainer.appendChild(shockwave);
+            markersContainer.appendChild(fireball);
+            
+            // 创建碎片效果
+            createDebris(position, 20);
+            
+            // 页面震动效果
+            document.body.classList.add('shaking');
+            setTimeout(() => {
+                document.body.classList.remove('shaking');
+            }, 500);
+            
+            // 屏幕闪烁效果
+            const screenFlicker = document.getElementById('screenFlicker');
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    screenFlicker.classList.add('flicker');
+                    setTimeout(() => {
+                        screenFlicker.classList.remove('flicker');
+                    }, 100);
+                }, i * 200);
+            }
+            
+            // 清理动画
+            setTimeout(() => {
+                if (explosion.parentNode) explosion.parentNode.removeChild(explosion);
+                if (shockwave.parentNode) shockwave.parentNode.removeChild(shockwave);
+                if (fireball.parentNode) fireball.parentNode.removeChild(fireball);
+                if (fullscreenFlash.parentNode) fullscreenFlash.parentNode.removeChild(fullscreenFlash);
+                
+                // 显示蘑菇云
+                showMushroomCloud(position);
+            }, 3000);
+        }
+        
+        // 创建碎片效果
+        function createDebris(position, count) {
+            const markersContainer = document.getElementById('mapMarkers');
+            
+            for (let i = 0; i < count; i++) {
+                const debris = document.createElement('div');
+                debris.className = 'debris';
+                debris.style.position = 'absolute';
+                debris.style.left = position.x + 'px';
+                debris.style.top = position.y + 'px';
+                
+                // 随机碎片大小
+                const size = Math.random() * 8 + 4;
+                debris.style.width = size + 'px';
+                debris.style.height = size + 'px';
+                
+                // 随机碎片颜色
+                const colors = ['#FFD700', '#FFA500', '#FF6347', '#FF4500', '#FF0000'];
+                debris.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机碎片飞散方向和距离
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 200 + 50;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                // 设置CSS变量
+                debris.style.setProperty('--debris-x', x + 'px');
+                debris.style.setProperty('--debris-y', y + 'px');
+                
+                // 随机动画持续时间
+                const duration = Math.random() * 2 + 1;
+                debris.style.animation = `debris ${duration}s ease-out forwards`;
+                
+                markersContainer.appendChild(debris);
+                
+                // 清理碎片
+                setTimeout(() => {
+                    if (debris.parentNode) {
+                        debris.parentNode.removeChild(debris);
+                    }
+                }, duration * 1000);
+            }
+        }
+        
+        // 显示蘑菇云
+        function showMushroomCloud(position) {
+            const markersContainer = document.getElementById('mapMarkers');
+            
+            const mushroom = document.createElement('div');
+            mushroom.className = 'mushroom-cloud-effect';
+            mushroom.style.position = 'absolute';
+            mushroom.style.left = position.x + 'px';
+            mushroom.style.top = (position.y - 30) + 'px';
+            mushroom.style.width = '100px';
+            mushroom.style.height = '150px';
+            mushroom.style.backgroundImage = `url('https://p11-doubao-search-sign.byteimg.com/labis/image/3b2f3f578c0d7aa0067c1647f1623089~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791084292&x-signature=mOm%2B%2FlzkdlusyZpJos6%2BreWecLA%3D')`;
+            mushroom.style.backgroundSize = 'contain';
+            mushroom.style.backgroundRepeat = 'no-repeat';
+            mushroom.style.transform = 'translate(-50%, -50%)';
+            mushroom.style.opacity = '0';
+            mushroom.style.animation = 'fadeIn 0.5s ease-in forwards, fadeOut 0.5s ease-out 2.5s forwards';
+            mushroom.style.zIndex = '1002';
+            mushroom.style.pointerEvents = 'none';
+            
+            markersContainer.appendChild(mushroom);
+            
+            // 清理蘑菇云
+            setTimeout(() => {
+                if (mushroom.parentNode) {
+                    mushroom.parentNode.removeChild(mushroom);
+                }
+            }, 3500);
+        }
+        
+        // 添加地图事件监听器
+        function addMapEventListeners() {
+            // 鼠标按下事件
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // 检查是否点击了城市标记
+                const clickedCity = getCityAtPosition(x, y);
+                if (clickedCity) {
+                    selectTarget(clickedCity.coordinates, clickedCity.name);
+                } else {
+                    selectTarget({ x, y });
+                }
+            });
+            
+            // 滚轮缩放事件
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                // 简单的缩放实现
+                if (e.deltaY > 0) {
+                    zoomOut();
+                } else {
+                    zoomIn();
+                }
+            });
+            
+            // 窗口大小改变事件
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                drawMap();
+                updateMarkersPosition(0, 0); // 重新定位标记
+            });
+        }
+        
+        // 更新标记位置
+        function updateMarkersPosition(deltaX, deltaY) {
+            // 更新城市标记位置
+            cityMarkers.forEach((marker, index) => {
+                const city = cityData[index];
+                city.coordinates.x += deltaX;
+                city.coordinates.y += deltaY;
+                
+                marker.style.left = (city.coordinates.x - 3) + 'px';
+                marker.style.top = (city.coordinates.y - 3) + 'px';
+            });
+            
+            // 更新目标标记位置
+            if (selectedTarget) {
+                selectedTarget.position.x += deltaX;
+                selectedTarget.position.y += deltaY;
+                
+                if (selectedTarget.marker) {
+                    selectedTarget.marker.style.left = (selectedTarget.position.x - 6) + 'px';
+                    selectedTarget.marker.style.top = (selectedTarget.position.y - 6) + 'px';
+                }
+                
+                if (selectedTarget.pulse) {
+                    selectedTarget.pulse.style.left = (selectedTarget.position.x - 15) + 'px';
+                    selectedTarget.pulse.style.top = (selectedTarget.position.y - 15) + 'px';
+                }
+                
+                // 更新目标信息
+                updateTargetInfo();
+            }
+            
+            // 更新预设目标数据
+            Object.keys(targetCities).forEach(key => {
+                targetCities[key].coordinates.x += deltaX;
+                targetCities[key].coordinates.y += deltaY;
+            });
+        }
+        
+        // 获取指定位置的城市
+        function getCityAtPosition(x, y) {
+            const threshold = 10; // 点击阈值
+            
+            for (let city of cityData) {
+                const distance = Math.sqrt(
+                    Math.pow(x - city.coordinates.x, 2) + 
+                    Math.pow(y - city.coordinates.y, 2)
+                );
+                
+                if (distance <= threshold) {
+                    return city;
+                }
+            }
+            
+            return null;
+        }
+        
+        // 缩放控制函数
+        function zoomIn() {
+            alert('缩放功能：放大');
+        }
+        
+        function zoomOut() {
+            alert('缩放功能：缩小');
+        }
+        
+        function resetMap() {
+            // 重置地图
+            location.reload();
+        }
+        
+        // 预设目标选择
+        document.getElementById('targetSelect').addEventListener('change', function(e) {
+            const targetValue = e.target.value;
+            if (!targetValue) return;
+            
+            const selectedCity = targetCities[targetValue];
+            if (selectedCity) {
+                selectTarget(selectedCity.coordinates, selectedCity.name);
+            }
+        });
+        
+        // 武器选择
+        document.querySelectorAll('.weapon-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const weaponId = this.dataset.weapon;
+                const weapon = weaponsData[weaponId];
+                
+                if (weapon) {
+                    selectedWeapon = weapon;
+                    
+                    // 更新UI
+                    document.querySelectorAll('.weapon-option').forEach(opt => {
+                        opt.classList.remove('border-nuclear-green');
+                        opt.classList.add('border-gray-700');
+                    });
+                    this.classList.remove('border-gray-700');
+                    this.classList.add('border-nuclear-green');
+                }
+            });
+        });
+        
+        // 步骤导航
+        document.getElementById('nextToStep2').addEventListener('click', function() {
+            if (selectedTarget) {
+                goToStep(2);
+            }
+        });
+        
+        document.getElementById('backToStep1').addEventListener('click', function() {
+            goToStep(1);
+        });
+        
+        document.getElementById('backToStep2').addEventListener('click', function() {
+            goToStep(2);
+        });
+        
+        // 授权验证
+        document.getElementById('verifyAuth').addEventListener('click', function() {
+            const password = document.getElementById('authPassword').value;
+            const authStatus = document.getElementById('authStatus');
+            
+            if (password === '123456') {
+                isAuthenticated = true;
+                authStatus.textContent = '授权成功！';
+                authStatus.className = 'mb-3 p-2 rounded text-xs text-nuclear-green bg-green-900 bg-opacity-30 border border-nuclear-green';
+                authStatus.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    goToStep(3);
+                }, 1000);
+            } else {
+                authStatus.textContent = '授权失败！密码错误。';
+                authStatus.className = 'mb-3 p-2 rounded text-xs text-nuclear-red bg-red-900 bg-opacity-30 border border-nuclear-red';
+                authStatus.classList.remove('hidden');
+            }
+        });
+        
+        // 系统检查
+        function performSystemCheck() {
+            const progressBar = document.getElementById('systemCheckProgress');
+            const statusText = document.getElementById('systemCheckStatus');
+            let progress = 0;
+            
+            const checkInterval = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(checkInterval);
+                    statusText.textContent = '完成';
+                    statusText.classList.remove('text-warning');
+                    statusText.classList.add('text-nuclear-green');
+                    document.getElementById('startCountdown').disabled = false;
+                    isSystemCheckComplete = true;
+                }
+            }, 100);
+        }
+        
+        // 开始倒计时
+        document.getElementById('startCountdown').addEventListener('click', function() {
+            if (isSystemCheckComplete) {
+                goToStep(4);
+                startCountdown();
+            }
+        });
+        
+        // 开始倒计时
+        function startCountdown() {
+            countdownSeconds = 10;
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const countdownCircle = document.getElementById('countdownCircle');
+            const countdownStatus = document.getElementById('countdownStatus');
+            
+            // 重置倒计时圆
+            const circumference = 2 * Math.PI * 45;
+            countdownCircle.style.strokeDasharray = circumference;
+            countdownCircle.style.strokeDashoffset = 0;
+            
+            countdownDisplay.textContent = countdownSeconds;
+            countdownStatus.textContent = '准备发射...';
+            
+            // 创建闪烁效果
+            const screenFlicker = document.getElementById('screenFlicker');
+            
+            countdownInterval = setInterval(() => {
+                countdownSeconds--;
+                countdownDisplay.textContent = countdownSeconds;
+                
+                // 更新倒计时圆
+                const offset = circumference - (countdownSeconds / 10) * circumference;
+                countdownCircle.style.strokeDashoffset = offset;
+                
+                // 更新状态文本
+                if (countdownSeconds <= 3) {
+                    countdownStatus.textContent = '发射倒计时...' + ' '.repeat(countdownSeconds);
+                    countdownStatus.classList.add('animate-pulse-fast');
+                    
+                    // 添加屏幕闪烁效果
+                    screenFlicker.classList.add('flicker');
+                    setTimeout(() => {
+                        screenFlicker.classList.remove('flicker');
+                    }, 100);
+                }
+                
+                if (countdownSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    executeLaunch();
+                }
+            }, 1000);
+        }
+        
+        // 执行发射
+        function executeLaunch() {
+            const countdownStatus = document.getElementById('countdownStatus');
+            countdownStatus.textContent = '发射中...';
+            
+            // 显示爆炸效果
+            simulateExplosion();
+            
+            // 3秒后显示结果
+            setTimeout(() => {
+                showLaunchResult();
+            }, 3000);
+        }
+        
+        // 显示发射结果
+        function showLaunchResult() {
+            const currentTime = new Date();
+            const timeString = currentTime.toTimeString().split(' ')[0];
+            
+            document.getElementById('resultTarget').textContent = selectedTarget.name;
+            document.getElementById('resultWeapon').textContent = `${selectedWeapon.name} (${selectedWeapon.power}kt)`;
+            document.getElementById('launchTime').textContent = timeString;
+            
+            // 显示结果页面
+            document.getElementById('step4Content').classList.add('hidden');
+            document.getElementById('launchResultContent').classList.remove('hidden');
+        }
+        
+        // 中止发射
+        document.getElementById('abortLaunch').addEventListener('click', function() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            goToStep(3);
+        });
+        
+        // 新任务
+        document.getElementById('newMission').addEventListener('click', function() {
+            // 重置系统
+            location.reload();
+        });
+        
+        // 切换步骤
+        function goToStep(step) {
+            currentStep = step;
+            
+            // 隐藏所有步骤内容
+            document.getElementById('step1Content').classList.add('hidden');
+            document.getElementById('step2Content').classList.add('hidden');
+            document.getElementById('step3Content').classList.add('hidden');
+            document.getElementById('step4Content').classList.add('hidden');
+            document.getElementById('launchResultContent').classList.add('hidden');
+            
+            // 重置步骤指示器
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                indicator.className = 'step-indicator bg-dark border border-nuclear-green text-nuclear-green w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10';
+            }
+            
+            // 显示当前步骤
+            document.getElementById(`step${step}Content`).classList.remove('hidden');
+            
+            // 更新步骤指示器
+            for (let i = 1; i <= step; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                indicator.className = 'step-indicator bg-nuclear-green text-dark w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10';
+            }
+            
+            // 更新确认信息
+            if (step >= 3) {
+                document.getElementById('confirmWeapon').textContent = `${selectedWeapon.name} (${selectedWeapon.power}kt)`;
+                document.getElementById('confirmTarget').textContent = selectedTarget.name;
+                document.getElementById('finalTarget').textContent = selectedTarget.name;
+                document.getElementById('finalWeapon').textContent = `${selectedWeapon.name} (${selectedWeapon.power}kt)`;
+            }
+            
+            // 开始系统检查
+            if (step === 3) {
+                performSystemCheck();
+            }
+        }
+        
+        // 更新系统时间
+        function updateSystemTime() {
+            const now = new Date();
+            const timeString = now.toTimeString().split(' ')[0];
+            const dateString = now.toISOString().split('T')[0];
+            
+            document.getElementById('systemTime').textContent = timeString;
+            document.getElementById('systemDate').textContent = dateString;
+        }
+        
+        // 清理资源
+        function cleanup() {
+            try {
+                if (explosionAnimation) {
+                    cancelAnimationFrame(explosionAnimation);
+                }
+                
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                }
+                
+                if (window.timeUpdateInterval) {
+                    clearInterval(window.timeUpdateInterval);
+                }
+                
+                console.log('资源清理完成');
+            } catch (error) {
+                console.warn('清理资源时发生错误:', error);
+            }
+        }
+        
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 启动系统时间更新
+            updateSystemTime();
+            window.timeUpdateInterval = setInterval(updateSystemTime, 1000);
+            
+            // 初始化离线地图
+            initMap();
+            
+            // 设置初始步骤
+            goToStep(1);
+        });
+        
+        // 页面卸载时清理资源
+        window.addEventListener('beforeunload', cleanup);
+        
+        // PWA Service Worker 注册
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('[PWA] Service Worker 注册成功:', registration.scope);
+                        
+                        // 检查更新
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    console.log('[PWA] 有新版本可用');
+                                    // 可以在这里提示用户刷新页面
+                                }
+                            });
+                        });
+                        
+                        // 后台同步
+                        if ('sync' in registration) {
+                            navigator.serviceWorker.ready.then((reg) => {
+                                reg.sync.register('nuclear-mission-sync');
+                            });
+                        }
+                        
+                        // 周期性同步
+                        if ('periodicsync' in registration) {
+                            registration.periodicsync.register('nuclear-status-check', {
+                                minInterval: 24 * 60 * 60 * 1000 // 24小时
+                            }).catch((err) => {
+                                console.log('[PWA] 周期性同步注册失败:', err);
+                            });
+                        }
+                    })
+                    .catch((error) => {
+                        console.log('[PWA] Service Worker 注册失败:', error);
+                    });
+            });
+            
+            // 检查是否有新版本
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (refreshing) return;
+                refreshing = true;
+                console.log('[PWA] 正在更新到新版本...');
+                window.location.reload();
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        const installButton = document.createElement('button');
+        installButton.style.display = 'none';
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('[PWA] 应用可以安装');
+            
+            // 可以在这里显示安装提示
+            if (confirm('是否将战略武器系统安装到本地？')) {
+                showInstallPrompt();
+            }
+        });
+        
+        function showInstallPrompt() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('[PWA] 用户接受了安装');
+                    } else {
+                        console.log('[PWA] 用户拒绝了安装');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+        
+        // 检测PWA模式
+        function isPwaMode() {
+            return window.matchMedia('(display-mode: standalone)').matches || 
+                   window.navigator.standalone === true;
+        }
+        
+        // 如果是PWA模式，显示特殊提示
+        if (isPwaMode()) {
+            console.log('[PWA] 应用以独立模式运行');
+            // 可以在这里添加PWA模式的特殊逻辑
+        }
+    </script>
+</body>
+</html>
